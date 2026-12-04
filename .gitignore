@@ -1,0 +1,19 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+
+# Caches / local
+.cache/
+.clangd/
+compile_commands.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor/OS
+.DS_Store
+*.swp
+*.swo
+*~
