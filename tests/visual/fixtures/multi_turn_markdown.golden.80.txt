@@ -1,0 +1,21 @@
+ ❯ Explain headings and code
+
+∴ Thought for 1.2s  (Ctrl+O or /expand #1)
+
+● Overview
+  • Item A with inline_code
+  • Item B with snake_case_ok
+  ┌─ cpp
+  │ int answer = 42;
+  └─
+
+  ✓ 2.0s · 0 tools · 420 in / 64 out / 200 cache
+
+ ❯ Unclosed code block test
+
+●
+  ┌─ python
+  │ print("hello")
+  └─
+
+  ✓ 0.5s · 0 tools · 510 in / 18 out / 300 cache

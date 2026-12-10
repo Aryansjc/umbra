@@ -1,0 +1,40 @@
+
+  ▎ Explain headings and code                                                                                                   Explain headings and code
+
+                                                                                                                                Context
+  + 1 thought                                                                                                                   0 tokens
+                                                                                                                                0% used
+  Overview
+  - **Item A** with `inline_code`
+  - *Item B* with snake_case_ok
+
+    int answer = 42;
+
+
+  Build · 0.0s
+
+
+  ▎ Unclosed code block test
+
+
+
+    print("hello")
+
+  Build · 0.0s
+
+
+
+
+
+
+
+
+
+
+
+
+
+▎
+▎
+▎ Build · high
+ ◆ ~/Documents/agy                                                                                    0 (0%)  ctrl+p commands

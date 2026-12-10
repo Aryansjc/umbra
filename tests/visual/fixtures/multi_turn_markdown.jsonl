@@ -1,0 +1,8 @@
+{"ts_ms":1000,"dir":"out","payload":{"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"s1","prompt":[{"type":"text","text":"Explain headings and code"}]}}}
+{"ts_ms":1000,"dir":"in","payload":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"s1","update":{"sessionUpdate":"agent_thought_chunk","content":{"type":"text","text":"Analyzing the user request "}}}}}
+{"ts_ms":2000,"dir":"in","payload":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"s1","update":{"sessionUpdate":"agent_thought_chunk","content":{"type":"text","text":"for markdown rendering."}}}}}
+{"ts_ms":2200,"dir":"in","payload":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"s1","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"# Overview\n- **Item A** with `inline_code`\n- *Item B* with snake_case_ok\n```cpp\nint answer = 42;\n```\n"}}}}}
+{"ts_ms":3000,"dir":"in","payload":{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn","usage":{"input_tokens":420,"output_tokens":64,"cache_read_tokens":200}}}}
+{"ts_ms":4000,"dir":"out","payload":{"jsonrpc":"2.0","id":4,"method":"session/prompt","params":{"sessionId":"s1","prompt":[{"type":"text","text":"Unclosed code block test"}]}}}
+{"ts_ms":4100,"dir":"in","payload":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"s1","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"```python\nprint(\"hello\")"}}}}}
+{"ts_ms":4500,"dir":"in","payload":{"jsonrpc":"2.0","id":4,"result":{"stopReason":"end_turn","usage":{"input_tokens":510,"output_tokens":18,"cache_read_tokens":300}}}}

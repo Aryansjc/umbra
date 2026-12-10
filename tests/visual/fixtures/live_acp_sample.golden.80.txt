@@ -1,0 +1,26 @@
+ ❯ Show the file and link
+
+∴ Thought for 0.1s  (Ctrl+O or /expand #1)
+
+● Read(src/demo.cpp)
+  ⎿  Read 60 lines  (Ctrl+O or /expand #2)
+
+● Summary
+  The file has 60 lines. See project docs.
+
+  • Read stays collapsed
+  • Links keep their label
+
+  ┌─ cpp
+  │ int main() { return 0; }
+  └─
+
+  ✓ 1.0s · 1 tool · 16.3k in / 200 out / 10.4k cache · 72 thought · ctx 1.4%
+
+ ❯ Think without streaming
+
+● No streamed thoughts this time.
+
+∴ Thought  (Ctrl+O or /expand #3)
+
+  ✓ 0.2s · 0 tools · 510 in / 18 out / 300 cache · 17 thought · ctx 1.5%

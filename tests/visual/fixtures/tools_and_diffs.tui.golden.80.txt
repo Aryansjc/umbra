@@ -1,0 +1,40 @@
+
+  ▎ Inspect and edit demo.cpp
+
+
+  + 1 command, 1 edit, 1 tool
+
+  Updated b to 42; test failed with exit 2.
+
+  Build · 0.0s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+▎
+▎
+▎ Build · high
+ ◆ ~/Documents/agy                                      0 (0%)  ctrl+p commands

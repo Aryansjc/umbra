@@ -1,0 +1,40 @@
+
+  ▎ Wrap long multi-byte text across narrow and wide terminals: ─ ❯ ✓
+  ▎ 日本語テスト 🚀
+
+
+  Streaming wide characters: 日本語テスト 🚀 alongside long prose that wraps
+  cleanly across eighty and one hundred sixty columns without breaking
+  multi-byte glyphs or exceeding terminal width.
+  UnbrokenToken012345678901234567890123456789012345678901234567890123456789012
+  34567890123456789
+
+  Build · 0.0s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+▎
+▎
+▎ Build · high
+ ◆ ~/Documents/agy                                      0 (0%)  ctrl+p commands

@@ -1,0 +1,40 @@
+
+  ▎ Show the file and link                                                                                                      Show the file and link
+
+                                                                                                                                Context
+  + 1 thought, 1 tool                                                                                                           15,000 tokens
+                                                                                                                                2% used
+  Summary
+  The file has 60 lines. See project docs.
+
+  - **Read** stays collapsed
+  - Links keep their label
+
+
+    int main() { return 0; }
+
+
+  Build · 0.0s
+
+
+  ▎ Think without streaming
+
+
+  No streamed thoughts this time.
+
+  Build · 0.0s
+
+
+
+
+
+
+
+
+
+
+
+▎
+▎
+▎ Build · high
+ ◆ ~/Documents/agy                                                                                  15K (2%)  ctrl+p commands

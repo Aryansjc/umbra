@@ -1,0 +1,19 @@
+ ❯ Inspect and edit demo.cpp
+
+● Read(src/demo.cpp)
+  ⎿  Read 10 lines  (Ctrl+O or /expand #1)
+
+● Edit(src/demo.cpp)
+  ⎿  Updated src/demo.cpp (+1 -1)
+     @@ -1,3 +1,3 @@
+      1  1 │  int a = 1;
+      2    │ -int b = 2;
+         2 │ +int b = 42;
+      3  3 │  int c = 3;
+
+● Bash(build/test)
+  ⎿  exit 2
+
+● Updated b to 42; test failed with exit 2.
+
+  ✓ 1.5s · 3 tools · 1.2k in / 310 out / 890 cache

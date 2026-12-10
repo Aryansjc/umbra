@@ -1,0 +1,10 @@
+ ❯ Wrap long multi-byte text across narrow and wide terminals: ─ ❯ ✓
+   日本語テスト 🚀
+
+● Streaming wide characters: 日本語テスト 🚀 alongside long prose that wraps
+  cleanly across eighty and one hundred sixty columns without breaking
+  multi-byte glyphs or exceeding terminal width.
+  UnbrokenToken_0123456789_0123456789_0123456789_0123456789_0123456789_012345678
+  9_0123456789_0123456789
+
+  ✓ 1.0s · 0 tools · 800 in / 95 out / 400 cache
