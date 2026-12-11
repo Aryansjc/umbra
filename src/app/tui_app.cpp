@@ -231,7 +231,7 @@ constexpr LocalCommandSpec kLocalCommands[] = {
     {"/changelog", "Show changelog and release notes"},
     {"/login", "Log in with Google"},
     {"/logout", "Log out of Antigravity"},
-    {"/quit", "Quit agy-lite"},
+    {"/quit", "Quit umbra"},
 };
 
 bool starts_with_ci(std::string_view text, std::string_view prefix) noexcept {
@@ -1929,7 +1929,7 @@ struct TuiApp::Impl {
             {"pgup/pgdn", "Scroll the transcript"},
             {"alt+g", "Jump to the latest output"},
             {"ctrl+c", "Clear the prompt, or press twice to quit"},
-            {"ctrl+d", "Quit agy-lite"},
+            {"ctrl+d", "Quit umbra"},
             {"@path", "Complete workspace files with tab"},
         };
 
@@ -2761,7 +2761,7 @@ struct TuiApp::Impl {
 
         std::string start_err;
         if (!start_backend(start_err)) {
-            std::cerr << "agy-lite: " << start_err << '\n';
+            std::cerr << "umbra: " << start_err << '\n';
             return 1;
         }
 

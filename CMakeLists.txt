@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(agy-lite VERSION 0.1.0 LANGUAGES CXX)
+project(umbra VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -152,20 +152,20 @@ target_link_libraries(agy_app PUBLIC agy_core agy_config agy_transport agy_rende
 agy_configure_target(agy_app)
 
 # ---------------------------------------------------------------------------
-# Executable: agy-lite
+# Executable: umbra
 # ---------------------------------------------------------------------------
-add_executable(agy-lite src/main.cpp)
-target_link_libraries(agy-lite PRIVATE agy_app)
-target_compile_definitions(agy-lite PRIVATE AGY_GIT_SHA="${AGY_GIT_SHA}")
-agy_configure_target(agy-lite)
+add_executable(umbra src/main.cpp)
+target_link_libraries(umbra PRIVATE agy_app)
+target_compile_definitions(umbra PRIVATE AGY_GIT_SHA="${AGY_GIT_SHA}")
+agy_configure_target(umbra)
 
-install(TARGETS agy-lite RUNTIME DESTINATION bin)
+install(TARGETS umbra RUNTIME DESTINATION bin)
 
 if(AGY_ENABLE_LTO)
     include(CheckIPOSupported)
     check_ipo_supported(RESULT _agy_ipo_ok OUTPUT _agy_ipo_err)
     if(_agy_ipo_ok)
-        foreach(_agy_target agy_core agy_config agy_transport agy_render agy_app agy-lite)
+        foreach(_agy_target agy_core agy_config agy_transport agy_render agy_app umbra)
             set_property(TARGET ${_agy_target} PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
         endforeach()
     else()

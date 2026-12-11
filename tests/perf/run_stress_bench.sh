@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AGY_BIN="${1:-./build/agy-lite}"
+AGY_BIN="${1:-./build/umbra}"
 MOCK_BIN="${2:-$(dirname "$AGY_BIN")/tests/mock_agy}"
 FRAME_BIN="${3:-$(dirname "$AGY_BIN")/tests/tui_frame_bench}"
 
 if [[ ! -x "$AGY_BIN" ]]; then
-    echo "ERROR: agy-lite binary not found or not executable: $AGY_BIN" >&2
+    echo "ERROR: umbra binary not found or not executable: $AGY_BIN" >&2
     exit 1
 fi
 if [[ ! -x "$MOCK_BIN" ]]; then
@@ -118,7 +118,7 @@ proc.stdin.flush()
 proc.stdin.close()
 rc = proc.wait(timeout=5)
 if rc != 0:
-    raise RuntimeError(f"agy-lite exited with {rc}")
+    raise RuntimeError(f"umbra exited with {rc}")
 print(rss_kb)
 PY
 )
@@ -152,7 +152,7 @@ if [[ -z "$FRAME_MEDIAN_MS" || -z "$FRAME_P95_MS" ]]; then
     exit 1
 fi
 
-STRIPPED_COPY="$WORK_DIR/agy-lite.stripped"
+STRIPPED_COPY="$WORK_DIR/umbra.stripped"
 cp "$AGY_BIN" "$STRIPPED_COPY"
 strip "$STRIPPED_COPY"
 STRIPPED_BYTES=$(stat -c%s "$STRIPPED_COPY")

@@ -452,7 +452,7 @@ CliRunResult run_cli_with_input(
     int timeout_ms = 5000) {
     ProcessPipe proc;
     SpawnOptions opts;
-    opts.executable = AGY_LITE_BIN;
+    opts.executable = UMBRA_BIN;
     opts.args = args;
     std::string err;
     REQUIRE(proc.spawn(opts, err));
@@ -508,7 +508,7 @@ CliRunResult run_cli_with_input(
 
 }  // namespace
 
-TEST_CASE("End-to-end agy-lite CLI: preflight_fail exits 3, auth_required exits 2, stream-json exits 0", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: preflight_fail exits 3, auth_required exits 2, stream-json exits 0", "[e2e]") {
     {
         ScopedEnv env("MOCK_SCENARIO", "preflight_fail");
         const auto res = run_cli_with_input({"--agy-bin", MOCK_AGY_BIN}, "");
@@ -552,7 +552,7 @@ TEST_CASE("End-to-end agy-lite CLI: preflight_fail exits 3, auth_required exits 
     }
 }
 
-TEST_CASE("End-to-end agy-lite CLI: /expand #2, /logs, and permission gate EOF fail-closed", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: /expand #2, /logs, and permission gate EOF fail-closed", "[e2e]") {
     {
         ScopedEnv env("MOCK_SCENARIO", "tool_lifecycle_and_diff");
         const auto res = run_cli_with_input(
@@ -569,7 +569,7 @@ TEST_CASE("End-to-end agy-lite CLI: /expand #2, /logs, and permission gate EOF f
         ScopedEnv env("MOCK_SCENARIO", "stderr_flood");
         ProcessPipe proc;
         SpawnOptions opts;
-        opts.executable = AGY_LITE_BIN;
+        opts.executable = UMBRA_BIN;
         opts.args = {"--agy-bin", MOCK_AGY_BIN, "--no-color"};
         std::string err;
         REQUIRE(proc.spawn(opts, err));
@@ -660,11 +660,11 @@ TEST_CASE("End-to-end agy-lite CLI: /expand #2, /logs, and permission gate EOF f
     }
 }
 
-TEST_CASE("End-to-end agy-lite CLI: mid-turn SIGINT cancels turn and stays alive for prompt 2", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: mid-turn SIGINT cancels turn and stays alive for prompt 2", "[e2e]") {
     ScopedEnv env("MOCK_SCENARIO", "mid_turn_cancel");
     ProcessPipe proc;
     SpawnOptions opts;
-    opts.executable = AGY_LITE_BIN;
+    opts.executable = UMBRA_BIN;
     opts.args = {"--agy-bin", MOCK_AGY_BIN, "--no-color"};
     std::string err;
     REQUIRE(proc.spawn(opts, err));
@@ -716,7 +716,7 @@ TEST_CASE("End-to-end agy-lite CLI: mid-turn SIGINT cancels turn and stays alive
 }
 
 
-TEST_CASE("End-to-end agy-lite CLI: /help lists server commands and forwards unknown slash commands", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: /help lists server commands and forwards unknown slash commands", "[e2e]") {
     ScopedEnv env("MOCK_SCENARIO", "server_commands");
     const auto res = run_cli_with_input(
         {"--agy-bin", MOCK_AGY_BIN, "--no-color"},
@@ -728,7 +728,7 @@ TEST_CASE("End-to-end agy-lite CLI: /help lists server commands and forwards unk
     REQUIRE(res.out.find("ECHO:/review now") != std::string::npos);
 }
 
-TEST_CASE("End-to-end agy-lite CLI: /effort uses the ACP thought_level config option", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: /effort uses the ACP thought_level config option", "[e2e]") {
     ScopedEnv env("MOCK_SCENARIO", "thought_level");
     const auto res = run_cli_with_input(
         {"--agy-bin", MOCK_AGY_BIN, "--no-color"},
@@ -858,7 +858,7 @@ TEST_CASE("Scenario 11: session/load falls back to session/resume on method-not-
     ScopedEnv env("MOCK_SCENARIO", "resume_fallback");
     const std::string log_path =
         (std::filesystem::temp_directory_path() /
-         ("agy-lite-resume-" + std::to_string(::getpid()) + ".log"))
+         ("umbra-resume-" + std::to_string(::getpid()) + ".log"))
             .string();
     std::filesystem::remove(log_path);
     ScopedEnv log_env("MOCK_LOG_FILE", log_path);
@@ -909,7 +909,7 @@ TEST_CASE("Scenario 12: additional directories and embedded resources reach the 
     ScopedEnv env("MOCK_SCENARIO", "basic_stream");
     const std::string log_path =
         (std::filesystem::temp_directory_path() /
-         ("agy-lite-resources-" + std::to_string(::getpid()) + ".log"))
+         ("umbra-resources-" + std::to_string(::getpid()) + ".log"))
             .string();
     std::filesystem::remove(log_path);
     ScopedEnv log_env("MOCK_LOG_FILE", log_path);
@@ -966,7 +966,7 @@ TEST_CASE("Scenario 12: additional directories and embedded resources reach the 
     REQUIRE(log.find("/tmp/agy-runtime-dir") != std::string::npos);
 }
 
-TEST_CASE("End-to-end agy-lite CLI: /usage and /context use live ACP telemetry", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: /usage and /context use live ACP telemetry", "[e2e]") {
     ScopedEnv env("MOCK_SCENARIO", "telemetry");
     const auto res = run_cli_with_input(
         {"--agy-bin", MOCK_AGY_BIN, "--no-color"},
@@ -983,7 +983,7 @@ TEST_CASE("End-to-end agy-lite CLI: /usage and /context use live ACP telemetry",
     REQUIRE(res.out.find("Size:  1,000 tokens") != std::string::npos);
 }
 
-TEST_CASE("End-to-end agy-lite CLI: /quota is an alias for /usage", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: /quota is an alias for /usage", "[e2e]") {
     ScopedEnv env("MOCK_SCENARIO", "telemetry");
     const auto res = run_cli_with_input(
         {"--agy-bin", MOCK_AGY_BIN, "--no-color"},
@@ -993,11 +993,11 @@ TEST_CASE("End-to-end agy-lite CLI: /quota is an alias for /usage", "[e2e]") {
     REQUIRE(res.out.find("Tier: Google AI Pro") != std::string::npos);
 }
 
-TEST_CASE("End-to-end agy-lite CLI: -i/--prompt-interactive sends its prompt on session init", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: -i/--prompt-interactive sends its prompt on session init", "[e2e]") {
     ScopedEnv env("MOCK_SCENARIO", "telemetry");
     ProcessPipe proc;
     SpawnOptions opts;
-    opts.executable = AGY_LITE_BIN;
+    opts.executable = UMBRA_BIN;
     opts.args = {"--agy-bin", MOCK_AGY_BIN, "--no-color", "-i", "hello"};
     std::string err;
     REQUIRE(proc.spawn(opts, err));
@@ -1040,7 +1040,7 @@ TEST_CASE("End-to-end agy-lite CLI: -i/--prompt-interactive sends its prompt on 
     REQUIRE(st.exit_code == 0);
 }
 
-TEST_CASE("End-to-end agy-lite CLI: invalid --print-timeout is rejected", "[e2e]") {
+TEST_CASE("End-to-end umbra CLI: invalid --print-timeout is rejected", "[e2e]") {
     const auto res = run_cli_with_input(
         {"--agy-bin", MOCK_AGY_BIN, "--print-timeout", "soon"}, "");
     REQUIRE(res.exit_code == 1);

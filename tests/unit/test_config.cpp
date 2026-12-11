@@ -16,7 +16,7 @@ using namespace agy::core;
 
 TEST_CASE("Config returns defaults when file is missing", "[config]") {
     std::vector<std::string> warnings;
-    const Config cfg = load_config_from_file("/nonexistent/path/agy-lite-config.toml", &warnings);
+    const Config cfg = load_config_from_file("/nonexistent/path/umbra-config.toml", &warnings);
     REQUIRE(cfg.theme == "opencode-amoled");
     REQUIRE(parse_theme_id("opencode-amoled") == ThemeId::opencode_amoled);
     REQUIRE(parse_theme_id("unknown-theme") == ThemeId::opencode_amoled);
@@ -124,7 +124,7 @@ TEST_CASE("Config parses notification fields and reports via format_config", "[c
 TEST_CASE("save_config_key updates in place, appends new keys and rejects invalid input", "[config]") {
     namespace fs = std::filesystem;
     const fs::path dir =
-        fs::temp_directory_path() / ("agy-lite-config-test-" + std::to_string(::getpid()));
+        fs::temp_directory_path() / ("umbra-config-test-" + std::to_string(::getpid()));
     fs::create_directories(dir);
     const std::string path = (dir / "config.toml").string();
     {

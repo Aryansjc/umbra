@@ -43,10 +43,10 @@ target_link_libraries(integration_tests
 )
 target_compile_definitions(integration_tests
     PRIVATE
-        AGY_LITE_BIN="$<TARGET_FILE:agy-lite>"
+        UMBRA_BIN="$<TARGET_FILE:umbra>"
         MOCK_AGY_BIN="$<TARGET_FILE:mock_agy>"
 )
-add_dependencies(integration_tests agy-lite mock_agy)
+add_dependencies(integration_tests umbra mock_agy)
 agy_configure_target(integration_tests)
 catch_discover_tests(integration_tests)
 
@@ -60,13 +60,13 @@ if(Python3_Interpreter_FOUND)
         NAME visual_golden
         COMMAND ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/visual/verify_pty_golden.py
-                $<TARGET_FILE:agy-lite>
+                $<TARGET_FILE:umbra>
     )
     add_test(
         NAME repl_pty
         COMMAND ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_repl_pty.py
-                --agy $<TARGET_FILE:agy-lite>
+                --agy $<TARGET_FILE:umbra>
                 --mock $<TARGET_FILE:mock_agy>
     )
     set_tests_properties(visual_golden repl_pty PROPERTIES

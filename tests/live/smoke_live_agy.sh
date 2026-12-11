@@ -6,12 +6,12 @@ if [[ "${RUN_LIVE_AGY_TESTS:-0}" != "1" ]]; then
     exit 0
 fi
 
-AGY_LITE_BIN="${1:-./build/agy-lite}"
+UMBRA_BIN="${1:-./build/umbra}"
 CAPTURE_FILE="$(mktemp --tmpdir agy_live_capture.XXXXXX.jsonl)"
 trap 'rm -f "$CAPTURE_FILE"' EXIT
 
-if [[ ! -x "$AGY_LITE_BIN" ]]; then
-    echo "ERROR: agy-lite binary not found: $AGY_LITE_BIN" >&2
+if [[ ! -x "$UMBRA_BIN" ]]; then
+    echo "ERROR: umbra binary not found: $UMBRA_BIN" >&2
     exit 1
 fi
 
@@ -19,7 +19,7 @@ echo "==> Checking 'agy acp --help'..."
 agy acp --help >/dev/null
 
 echo "==> Running live ACP prompt with --dump-events..."
-OUT=$("$AGY_LITE_BIN" --dump-events "$CAPTURE_FILE" --use-acp -p "Reply with exactly the word PONG and nothing else.")
+OUT=$("$UMBRA_BIN" --dump-events "$CAPTURE_FILE" --use-acp -p "Reply with exactly the word PONG and nothing else.")
 echo "$OUT"
 
 if [[ "$OUT" != *"PONG"* ]]; then
@@ -46,5 +46,5 @@ print(f"Validated {count} NDJSON frames in {sys.argv[1]}")
 PY
 
 echo "==> Replaying captured session offline..."
-"$AGY_LITE_BIN" --replay "$CAPTURE_FILE" --replay-speed 0 >/dev/null
+"$UMBRA_BIN" --replay "$CAPTURE_FILE" --replay-speed 0 >/dev/null
 echo "Live smoke + replay PASS"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real Linux PTY & VT100 visual golden verifier for agy-lite."""
+"""Real Linux PTY & VT100 visual golden verifier for umbra."""
 
 from __future__ import annotations
 
@@ -489,7 +489,7 @@ def verify_fixture(agy_bin: str, fixture_path: Path, cols: int, update_golden: b
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("agy_lite_bin", help="Path to agy-lite binary")
+    parser.add_argument("umbra_bin", help="Path to umbra binary")
     parser.add_argument("--update-golden", action="store_true", help="Write golden files")
     args = parser.parse_args()
 
@@ -502,9 +502,9 @@ def main() -> int:
     ]
     for fx in fixtures:
         for cols in (80, 160):
-            verify_fixture(args.agy_lite_bin, fx, cols, args.update_golden)
+            verify_fixture(args.umbra_bin, fx, cols, args.update_golden)
             print(f"PASS {fx.name} @ {cols} cols (inline)")
-            verify_tui_fixture(args.agy_lite_bin, fx, cols, args.update_golden)
+            verify_tui_fixture(args.umbra_bin, fx, cols, args.update_golden)
             print(f"PASS {fx.name} @ {cols} cols (tui)")
     return 0
 

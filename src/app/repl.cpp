@@ -116,7 +116,7 @@ int Repl::run() {
     if (!opts.dump_events_path.empty()) {
         event_tap = std::make_unique<transport::FileEventTap>(opts.dump_events_path);
         if (!event_tap->is_open()) {
-            std::cerr << "agy-lite: " << event_tap->error() << '\n';
+            std::cerr << "umbra: " << event_tap->error() << '\n';
             return 1;
         }
     }
@@ -124,7 +124,7 @@ int Repl::run() {
     std::unique_ptr<transport::IBackend> backend = impl_->make_backend(event_tap.get());
     std::string start_err;
     if (!backend->start(start_err)) {
-        std::cerr << "agy-lite: " << start_err << '\n';
+        std::cerr << "umbra: " << start_err << '\n';
         return 1;
     }
 

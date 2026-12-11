@@ -31,16 +31,16 @@ TEST_CASE("OSC title payload caps at 240 bytes and preserves UTF-8", "[osc]") {
 
 TEST_CASE("make_osc_title builds a safe OSC 0 sequence", "[osc]") {
     const std::string seq = make_osc_title("Session \x1b[2Jname\x07");
-    REQUIRE(seq.rfind("\x1b]0;agy-lite", 0) == 0);
+    REQUIRE(seq.rfind("\x1b]0;umbra", 0) == 0);
     REQUIRE(seq.back() == '\x07');
     const std::string payload = seq.substr(8, seq.size() - 9);
     REQUIRE(payload.find('\x1b') == std::string::npos);
     REQUIRE(payload.find('\x07') == std::string::npos);
     REQUIRE(payload.find("Session") != std::string::npos);
     REQUIRE(payload.find("name") != std::string::npos);
-    REQUIRE(make_osc_title("").find("\x1b]0;agy-lite\x07") != std::string::npos);
-    REQUIRE(make_osc_title_reset() == "\x1b]0;agy-lite\x07");
-    REQUIRE(make_osc2_title("x").rfind("\x1b]2;agy-lite", 0) == 0);
+    REQUIRE(make_osc_title("").find("\x1b]0;umbra\x07") != std::string::npos);
+    REQUIRE(make_osc_title_reset() == "\x1b]0;umbra\x07");
+    REQUIRE(make_osc2_title("x").rfind("\x1b]2;umbra", 0) == 0);
 }
 
 TEST_CASE("C1 control bytes never reach OSC title output", "[osc]") {

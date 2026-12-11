@@ -1,4 +1,4 @@
-# `agy-lite`
+# `umbra`
 
 Ultra-lightweight native C++17 Linux/POSIX terminal harness for Google Antigravity CLI (`agy`). Interactive TTY sessions use an AMOLED alternate-screen TUI, while `-p`/piped/`NO_COLOR` runs stay scrollback-native, over `agy acp` (JSON-RPC 2.0 over stdio) and `agy -p --output-format stream-json` (NDJSON).
 
@@ -8,7 +8,7 @@ Ultra-lightweight native C++17 Linux/POSIX terminal harness for Google Antigravi
 - **Scrollback-native fallback:** The inline REPL never enters the alternate screen; native terminal scrollback, selection, and copy-paste always work there.
 - **Sandboxed server tools:** Advertises `fs.readTextFile: false`, `fs.writeTextFile: false`, and `terminal: false` during ACP `initialize` so `agy acp` uses its own permission engine and sandbox.
 - **Fail-closed permissions:** Non-interactive EOF or signal cancel always replies with `cancelled`.
-- **Clean inward-only architecture:** `agy_core` -> `agy_config` / `agy_transport` / `agy_render` -> `agy_app` -> `agy-lite` (`nlohmann_json` private to `agy_transport`).
+- **Clean inward-only architecture:** `agy_core` -> `agy_config` / `agy_transport` / `agy_render` -> `agy_app` -> `umbra` (`nlohmann_json` private to `agy_transport`).
 
 ## Build
 
@@ -19,7 +19,7 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-## Configuration (`~/.config/agy-lite/config.toml`)
+## Configuration (`~/.config/umbra/config.toml`)
 
 ```toml
 theme = "opencode-amoled"    # opencode-amoled | catppuccin-mocha | tokyo-night | ansi16 | none
@@ -37,7 +37,7 @@ Environment overrides: `NO_COLOR=1`, `TERM=dumb`, or piped (non-TTY) stdout auto
 ## CLI Options & Exit Codes
 
 ```text
-agy-lite [OPTIONS]
+umbra [OPTIONS]
   -p, --print <prompt>                One-shot turn (stream-json, or ACP with --use-acp)
   -i, --prompt-interactive <prompt>   Start interactively and run this prompt first
       --use-acp                       Use 'agy acp' even in -p mode
@@ -78,7 +78,7 @@ Exit codes: `0` success, `1` CLI/runtime error, `2` auth required (`-32000`), `3
 - `Alt+Enter` or trailing `\` + `Enter`: Multiline prompt editing
 - `Ctrl+O`: Expand latest collapsed thinking/tool/diff step
 - `Tab` after `@<prefix>`: Workspace file completion
-- `Up`/`Down`: Persisted history (`~/.local/state/agy-lite/history`, 500 entries)
+- `Up`/`Down`: Persisted history (`~/.local/state/umbra/history`, 500 entries)
 - `Ctrl+C`: Cancel in-flight turn (double `Ctrl+C` within 1.5s aborts and offers restart)
 - `Ctrl+D`: Exit on empty prompt
 - Permission prompt keys: `[y]` allow once, `[a]` allow always, `[n]` deny, `[v]` expand full preview, `[Esc]` cancel
@@ -116,15 +116,15 @@ cmake --build --preset release
 ctest --preset release --output-on-failure
 
 # Real Linux PTY + VT100 golden tests (80 & 160 cols)
-python3 tests/visual/verify_pty_golden.py build/release/agy-lite
+python3 tests/visual/verify_pty_golden.py build/release/umbra
 
 # ASan + UBSan build & tests
 cmake --build --preset asan
 ctest --preset asan --output-on-failure
 
 # Stress & memory footprint benchmark
-bash tests/perf/run_stress_bench.sh build/release/agy-lite
+bash tests/perf/run_stress_bench.sh build/release/umbra
 
 # Opt-in live smoke test (spends live API quota)
-RUN_LIVE_AGY_TESTS=1 bash tests/live/smoke_live_agy.sh ./build/agy-lite
+RUN_LIVE_AGY_TESTS=1 bash tests/live/smoke_live_agy.sh ./build/umbra
 ```

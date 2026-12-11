@@ -1042,7 +1042,7 @@ struct AcpBackend::Impl {
             send_rpc_json({
                 {"jsonrpc", "2.0"},
                 {"id", msg["id"]},
-                {"error", {{"code", -32601}, {"message", "Method not implemented by agy-lite"}}},
+                {"error", {{"code", -32601}, {"message", "Method not implemented by umbra"}}},
             });
             return;
         }
@@ -1352,7 +1352,7 @@ bool AcpBackend::start(std::string& error_out) {
         {"method", "initialize"},
         {"params", {
             {"protocolVersion", 1},
-            {"clientInfo", {{"name", "agy-lite"}, {"version", "0.1.0"}}},
+            {"clientInfo", {{"name", "umbra"}, {"version", "0.1.0"}}},
             {"clientCapabilities", {
                 {"fs", {{"readTextFile", false}, {"writeTextFile", false}}},
                 {"terminal", false},

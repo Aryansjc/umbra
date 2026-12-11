@@ -9,7 +9,7 @@ the zero-argument pickers (model/effort/mode/resume), bridged `agy`
 subcommands, workspace commands, remote control, the `/help` reference card,
 and `@` workspace file completion.
 
-The tests drive the real `agy-lite` binary against `mock_agy`.
+The tests drive the real `umbra` binary against `mock_agy`.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def _make_controlling_terminal() -> None:
 
 
 class PtyRepl:
-    """Drives one agy-lite TUI process through a PTY."""
+    """Drives one umbra TUI process through a PTY."""
 
     def __init__(
         self,
@@ -628,7 +628,7 @@ SCENARIOS = [
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--agy", default="build/agy-lite", help="agy-lite binary")
+    parser.add_argument("--agy", default="build/umbra", help="umbra binary")
     parser.add_argument(
         "--mock", default="build/tests/mock_agy", help="mock_agy binary"
     )
@@ -638,7 +638,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if not Path(args.agy).is_file():
-        print(f"ERROR: agy-lite binary not found: {args.agy}", file=sys.stderr)
+        print(f"ERROR: umbra binary not found: {args.agy}", file=sys.stderr)
         return 2
     if not Path(args.mock).is_file():
         print(f"ERROR: mock_agy binary not found: {args.mock}", file=sys.stderr)

@@ -226,11 +226,11 @@ ThemeId parse_theme_id(std::string_view name) {
 std::string default_config_path() {
     const char* xdg = std::getenv("XDG_CONFIG_HOME");
     if (xdg != nullptr && xdg[0] != '\0') {
-        return std::string(xdg) + "/agy-lite/config.toml";
+        return std::string(xdg) + "/umbra/config.toml";
     }
     const char* home = std::getenv("HOME");
     if (home != nullptr && home[0] != '\0') {
-        return std::string(home) + "/.config/agy-lite/config.toml";
+        return std::string(home) + "/.config/umbra/config.toml";
     }
     return {};
 }

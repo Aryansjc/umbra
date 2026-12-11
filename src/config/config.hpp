@@ -21,7 +21,7 @@ struct Config {
     bool no_color{false};
 };
 
-/// Atomically persist one supported key into an agy-lite TOML config file.
+/// Atomically persist one supported key into an umbra TOML config file.
 /// Unknown keys and invalid values are rejected without modifying the file.
 /// The write goes through a sibling temp file followed by rename(2).
 bool save_config_key(

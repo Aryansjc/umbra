@@ -187,11 +187,11 @@ PromptCursorLayout compute_prompt_layout(
 std::string default_history_path() {
     const char* xdg = std::getenv("XDG_STATE_HOME");
     if (xdg != nullptr && xdg[0] != '\0') {
-        return std::string(xdg) + "/agy-lite/history";
+        return std::string(xdg) + "/umbra/history";
     }
     const char* home = std::getenv("HOME");
     if (home != nullptr && home[0] != '\0') {
-        return std::string(home) + "/.local/state/agy-lite/history";
+        return std::string(home) + "/.local/state/umbra/history";
     }
     return {};
 }

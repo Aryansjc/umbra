@@ -24,7 +24,7 @@ constexpr std::string_view kGitSha = AGY_GIT_SHA;
 
 void print_help() {
     std::cout
-        << "Usage: agy-lite [OPTIONS]\n"
+        << "Usage: umbra [OPTIONS]\n"
         << "\n"
         << "Scrollback-native C++17 terminal harness for Antigravity CLI (agy).\n"
         << "\n"
@@ -130,7 +130,7 @@ int main(int argc, char** argv) {
 
     auto require_value = [&](int& i, std::string_view flag) -> const char* {
         if (i + 1 >= argc) {
-            std::cerr << "agy-lite: option '" << flag << "' requires an argument\n";
+            std::cerr << "umbra: option '" << flag << "' requires an argument\n";
             return nullptr;
         }
         return argv[++i];
@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (arg == "--version") {
-            std::cout << "agy-lite " << kVersionStr;
+            std::cout << "umbra " << kVersionStr;
             if (!kGitSha.empty()) {
                 std::cout << " (" << kGitSha << ")";
             }
@@ -190,7 +190,7 @@ int main(int argc, char** argv) {
             const char* val = require_value(i, arg);
             if (val == nullptr) return 1;
             if (!is_valid_effort(val)) {
-                std::cerr << "agy-lite: invalid --effort '" << val
+                std::cerr << "umbra: invalid --effort '" << val
                           << "' (expected low|medium|high|xhigh|max)\n";
                 return 1;
             }
@@ -199,7 +199,7 @@ int main(int argc, char** argv) {
             const char* val = require_value(i, arg);
             if (val == nullptr) return 1;
             if (!is_valid_mode(val)) {
-                std::cerr << "agy-lite: invalid --mode '" << val
+                std::cerr << "umbra: invalid --mode '" << val
                           << "' (expected default|accept-edits|auto|plan)\n";
                 return 1;
             }
@@ -251,7 +251,7 @@ int main(int argc, char** argv) {
             if (val == nullptr) return 1;
             int seconds = 0;
             if (!parse_duration_seconds(val, seconds)) {
-                std::cerr << "agy-lite: invalid --print-timeout '" << val
+                std::cerr << "umbra: invalid --print-timeout '" << val
                           << "' (examples: 30s, 2m, 0)\n";
                 return 1;
             }
@@ -273,19 +273,19 @@ int main(int argc, char** argv) {
             if (val == nullptr) return 1;
             const std::string s(val);
             if (s.empty() || std::isspace(static_cast<unsigned char>(s.front())) != 0) {
-                std::cerr << "agy-lite: invalid --replay-speed '" << val << "'\n";
+                std::cerr << "umbra: invalid --replay-speed '" << val << "'\n";
                 return 1;
             }
             try {
                 std::size_t idx = 0;
                 const double spd = std::stod(s, &idx);
                 if (idx != s.size() || !std::isfinite(spd) || spd < 0.0) {
-                    std::cerr << "agy-lite: invalid --replay-speed '" << val << "'\n";
+                    std::cerr << "umbra: invalid --replay-speed '" << val << "'\n";
                     return 1;
                 }
                 opts.replay_speed = spd;
             } catch (...) {
-                std::cerr << "agy-lite: invalid --replay-speed '" << val << "'\n";
+                std::cerr << "umbra: invalid --replay-speed '" << val << "'\n";
                 return 1;
             }
         } else if (arg == "--replay-tui") {
@@ -297,25 +297,25 @@ int main(int argc, char** argv) {
             if (val == nullptr) return 1;
             const std::string s(val);
             if (s.empty() || std::isspace(static_cast<unsigned char>(s.front())) != 0) {
-                std::cerr << "agy-lite: invalid --cols '" << val << "'\n";
+                std::cerr << "umbra: invalid --cols '" << val << "'\n";
                 return 1;
             }
             try {
                 std::size_t idx = 0;
                 const long cols = std::stol(s, &idx, 10);
                 if (idx != s.size() || cols <= 0 || cols > 10000) {
-                    std::cerr << "agy-lite: invalid --cols '" << val << "'\n";
+                    std::cerr << "umbra: invalid --cols '" << val << "'\n";
                     return 1;
                 }
                 opts.cols_override = static_cast<std::size_t>(cols);
             } catch (...) {
-                std::cerr << "agy-lite: invalid --cols '" << val << "'\n";
+                std::cerr << "umbra: invalid --cols '" << val << "'\n";
                 return 1;
             }
         } else if (arg == "--no-color") {
             opts.no_color_flag = true;
         } else {
-            std::cerr << "agy-lite: unknown option '" << arg << "'\n";
+            std::cerr << "umbra: unknown option '" << arg << "'\n";
             return 1;
         }
     }
@@ -333,7 +333,7 @@ int main(int argc, char** argv) {
     if (use_acp_backend) {
         std::string preflight_err;
         if (!agy::transport::run_acp_preflight(opts.agy_bin, preflight_err, 5000)) {
-            std::cerr << "agy-lite: " << preflight_err << '\n';
+            std::cerr << "umbra: " << preflight_err << '\n';
             return 3;
         }
     }

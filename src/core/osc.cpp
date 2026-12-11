@@ -63,7 +63,7 @@ std::string sanitize_osc_title(std::string_view title) {
 
 std::string make_osc_title(std::string_view title) {
     const std::string safe = sanitize_payload(title);
-    std::string out = "\x1b]0;agy-lite";
+    std::string out = "\x1b]0;umbra";
     if (!safe.empty()) {
         out.append(" \xC2\xB7 ");
         out.append(safe);
@@ -74,7 +74,7 @@ std::string make_osc_title(std::string_view title) {
 
 std::string make_osc2_title(std::string_view title) {
     const std::string safe = sanitize_payload(title);
-    std::string out = "\x1b]2;agy-lite";
+    std::string out = "\x1b]2;umbra";
     if (!safe.empty()) {
         out.append(" \xC2\xB7 ");
         out.append(safe);
@@ -84,7 +84,7 @@ std::string make_osc2_title(std::string_view title) {
 }
 
 std::string make_osc_title_reset() {
-    return std::string("\x1b]0;agy-lite\x07");
+    return std::string("\x1b]0;umbra\x07");
 }
 
 }  // namespace agy::core
